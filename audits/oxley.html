@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxley Growth Audit · afterdrop</title>
+<meta name="description" content="A two-page growth audit of Oxley, the auction launchpad on Elysium: where the deployers are, what they see today, and the moves we would make first.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Short audit, 2 US-letter pages. Same system as afterdrophq.github.io: Instrument Serif + Inter,
+     warm canvas, one orange accent, Paper grain-gradient shader (rendered frame) on the cover. */
+  :root{
+    --canvas:#faf8f4; --soft:#f3efe7; --card:#fff; --ink:#16140f; --ink2:#3b3831; --mute:#6f6b62; --mute2:#9a958a;
+    --line:#e8e3d8; --line2:#dcd5c7; --org:#ff5a1f; --org-deep:#d9480f; --dark:#121110;
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  @page{size:8.5in 11in;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#e9e5dc}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .num{font-variant-numeric:tabular-nums}
+  .page{width:8.5in;height:11in;margin:28px auto;background:var(--canvas);position:relative;overflow:hidden;
+        box-shadow:0 30px 60px -30px rgba(40,22,8,.35)}
+  .back{display:block;width:8.5in;margin:22px auto -10px;font-size:12.5px;color:#6f6b62;text-decoration:none}
+  .back:hover{color:#16140f}
+  @media print{.back{display:none}html{background:none}.page{margin:0;box-shadow:none;break-after:page}}
+  .label{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .label i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--org);margin-right:8px;vertical-align:1.5px}
+  .pad{padding:0 .62in}
+
+  /* cover */
+  .cover{position:relative;height:4.35in;color:#f6f1e8;background:var(--dark) url(../img/audit-oxley-grain.jpg) center/cover no-repeat}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,.94) 0%,rgba(18,17,16,.80) 45%,rgba(18,17,16,.25) 100%)}
+  .cover>*{position:relative;z-index:1}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:.42in}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+  .brand img{width:22px;height:22px;border-radius:6px}
+  .meta{font-size:10.5px;color:rgba(246,241,232,.66);letter-spacing:.02em}
+  .cover .label{color:rgba(246,241,232,.62);margin-top:.62in}
+  h1{font-family:var(--serif);font-weight:400;font-size:47px;line-height:1.02;letter-spacing:-.012em;margin-top:14px;max-width:6.4in}
+  h1 em{color:#ff8a5c}
+  .lede{font-size:13px;line-height:1.6;color:rgba(246,241,232,.78);max-width:5.3in;margin-top:18px;font-weight:300}
+  .lede b{color:#fff;font-weight:500}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);margin:-.34in .62in 0;position:relative;z-index:2;background:var(--card);
+         border:1px solid var(--line);border-radius:12px}
+  @media screen{.stats{box-shadow:0 18px 36px -20px rgba(40,22,8,.28)}}
+  .stats>div{padding:15px 14px 14px;border-left:1px solid var(--line)}
+  .stats>div:first-child{border-left:0}
+  .stats b{display:block;font-family:var(--serif);font-weight:400;font-size:29px;line-height:1;letter-spacing:-.01em}
+  .stats span{display:block;font-size:9.5px;line-height:1.35;color:var(--mute);margin-top:7px}
+
+  /* market */
+  .grid2{display:grid;grid-template-columns:1.08fr 1fr;gap:.4in;margin-top:.42in}
+  h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.08;letter-spacing:-.005em;margin-top:8px}
+  .sub{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.55}
+  .chart{margin-top:18px}
+  .row{display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:10px;height:23px}
+  .row .n{font-size:10.5px;color:var(--ink2)}
+  .row .v{font-size:10.5px;text-align:right;color:var(--ink)}
+  .track{height:9px;position:relative}
+  .bar{position:absolute;left:0;top:0;height:9px;border-radius:0 4px 4px 0;background:#c9bfae;min-width:3px}
+  .row.lead .bar{background:var(--org)}
+  .row.us .n{font-weight:600;color:var(--ink)}
+  .row.us .track{border:1px dashed var(--line2);border-radius:4px}
+  .row.us .v{color:var(--mute)}
+  .axis{border-top:1px solid var(--line);margin:6px 0 0 88px;padding-top:5px;font-size:9px;color:var(--mute2)}
+  .seen{list-style:none;margin-top:12px}
+  .seen li{padding:10px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.55;color:var(--ink2)}
+  .seen li:first-child{border-top:0;padding-top:2px}
+  .seen li b{color:var(--ink);font-weight:600}
+  .note{position:absolute;left:.62in;right:.62in;bottom:.4in;display:flex;gap:14px;align-items:flex-start;
+        background:var(--soft);border-radius:10px;padding:12px 15px;font-size:9.5px;line-height:1.55;color:var(--mute)}
+  .note b{color:var(--ink2);font-weight:600;white-space:nowrap}
+
+  /* page 2 */
+  .p2head{display:flex;justify-content:space-between;align-items:baseline;padding-top:.48in;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .p2head .brand{color:var(--ink);font-size:12.5px}
+  .p2head .meta{color:var(--mute2)}
+  .moves{margin-top:.12in}
+  .move{display:grid;grid-template-columns:.62in 1fr;padding:11px 0 12px;border-bottom:1px solid var(--line)}
+  .move .k{font-family:var(--serif);font-size:30px;line-height:1;color:var(--org)}
+  .move h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.12}
+  .move p{font-size:10.4px;line-height:1.52;color:var(--ink2);margin-top:6px}
+  .move p b{color:var(--ink);font-weight:600}
+  .mrow{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .measure{margin-top:6px;font-size:9.8px;color:var(--mute)}
+  .measure i{font-style:normal;font-weight:600;color:var(--org-deep);letter-spacing:.08em;text-transform:uppercase;font-size:8.8px;margin-right:6px}
+  .bottom{margin-top:.13in}
+  .wins{list-style:none;counter-reset:w;margin-top:9px}
+  .wins li{counter-increment:w;position:relative;padding:8px 0 8px 24px;font-size:10.6px;line-height:1.5;color:var(--ink2);border-top:1px solid var(--line)}
+  .wins li:first-child{border-top:0}
+  .wins li::before{content:counter(w);position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--ink);color:#fff;font-size:8.5px;font-weight:600;display:grid;place-items:center}
+  .pilot{background:var(--dark);color:#f3eee5;border-radius:14px;padding:18px 20px 17px;position:relative;overflow:hidden}
+  .pilot::before{content:"";position:absolute;inset:0;background:url(../img/audit-oxley-grain.jpg) 30% 50%/cover;opacity:.4}
+  .pilot>*{position:relative}
+  .pilot .label{color:rgba(243,238,229,.6)}
+  .pilot h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin-top:6px}
+  .pilot ul{list-style:none;margin-top:10px}
+  .pilot li{font-size:10.2px;line-height:1.5;color:rgba(243,238,229,.82);padding:4px 0 4px 15px;position:relative}
+  .pilot li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:2px;background:#ff8a5c}
+  .pilot .cta{margin-top:11px;font-size:10.4px;color:#fff;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+  .pilot .cta b{color:#ff8a5c;font-weight:600}
+  .phead{display:flex;justify-content:space-between;align-items:baseline}
+  .pilot .price{font-family:var(--serif);font-size:26px;line-height:1;color:#ff8a5c}
+  .pilot .cta{line-height:1.6}
+  .foot{position:absolute;left:.62in;right:.62in;bottom:.36in;display:flex;justify-content:space-between;gap:20px;font-size:8.6px;line-height:1.5;color:var(--mute2);border-top:1px solid var(--line);padding-top:9px}
+  .foot b{color:var(--mute);font-weight:600}
+
+  .wk{position:absolute;left:.62in;right:.62in;bottom:.7in;border-top:1px solid var(--line);padding-top:12px}
+  .wk ol{list-style:none;counter-reset:w;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:9px}
+  .wk li{counter-increment:w;position:relative;padding-left:23px;font-size:10.2px;line-height:1.5;color:var(--ink2)}
+  .wk li::before{content:counter(w);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;background:var(--ink);color:#fff;font-size:8.5px;font-weight:600;display:grid;place-items:center}
+  .disc{position:absolute;left:.62in;right:.62in;bottom:.3in;font-size:8.6px;line-height:1.5;color:var(--mute2)}
+  .disc b{color:var(--mute);font-weight:600}
+  .pilot{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:center;padding:16px 20px}
+  .pilot ul{margin-top:0}
+  .pilot .cta{margin-top:10px;font-size:10px}
+  /* the big swing */
+  .swing{margin-top:12px;border:1px solid #f3c7b2;background:linear-gradient(180deg,#fff6f0,#fdf1e9);border-radius:12px;padding:13px 16px 12px}
+  .swing .shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .swing .label{color:var(--org-deep)}
+  .swing h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.12;margin-top:5px}
+  .swing .sg{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:7px}
+  .swing p{font-size:10.2px;line-height:1.52;color:var(--ink2)}
+  .swing p+p{margin-top:5px}
+  .swing p b{color:var(--ink);font-weight:600}
+  .ctab{width:100%;border-collapse:collapse;font-size:10px}
+  .ctab caption{caption-side:top;text-align:left;font-size:9px;color:var(--mute);padding-bottom:4px}
+  .ctab td{padding:4px 0;border-top:1px solid #efd6c8}
+  .ctab td:last-child{text-align:right;font-weight:600}
+  .ctab tr.ox td{color:var(--org-deep)}
+  .ctab .src{font-size:8.6px;color:var(--mute2);padding-top:5px}
+  /* on-screen motion only (GSAP); print shows everything static */
+  @media screen{.js [data-rv]{opacity:0}}
+  @media print{[data-rv],.bar{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="../#full">← All afterdrop audits</a>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="cover">
+    <div class="pad">
+      <div class="top">
+        <div class="brand"><img src="../img/logo.png" alt="">afterdrop</div>
+        <div class="meta">Growth audit · Oxley · Dec 18, 2026</div>
+      </div>
+      <p class="label"><i></i>For the Oxley team</p>
+      <h1 data-rv>Oxley has the fairer launch. <em>Deployers don't know it yet.</em></h1>
+      <p class="lede" data-rv>Teams on Elysium are already launching tokens and paying launchpads for it: <b>$6.1M in fees in 30 days.</b> You want those deployers, not traders. Here's what a team sees when it looks at Oxley today, and three moves to win the next ten launches.</p>
+    </div>
+  </div>
+
+  <div class="stats num" data-rv>
+    <div><b data-n="3.06" data-pre="$" data-suf="k">$3.06k</b><span>EPay raised, against a $2.5k target</span></div>
+    <div><b data-n="15" data-suf=" min">15 min</b><span>to cross the target</span></div>
+    <div><b data-n="36">36</b><span>bids filled, all settled</span></div>
+    <div><b data-n="2051" data-sep="1">2,051</b><span>followers on @oxleydotfun</span></div>
+    <div><b data-n="16.2" data-pre="$" data-suf="M">$16.2M</b><span>on Elysium, 2x since Nov 12</span></div>
+  </div>
+
+  <div class="pad">
+    <div class="grid2">
+      <div data-rv>
+        <p class="label"><i></i>The market</p>
+        <h2>The deployers are here. One pad is taking most of them.</h2>
+        <p class="sub">Fees earned by Elysium launchpads, last 30 days. Montra took 88% of the $6.1M.</p>
+        <div class="chart num" role="img" aria-label="Elysium launchpad fees, last 30 days: Montra 5.39 million dollars, Ascend 615 thousand, Volta 53 thousand, clanker 33 thousand, ElysPump V2 12 thousand, Boxa 9 thousand, Kleos 7 thousand. Oxley is not tracked.">
+          <div class="row lead"><span class="n">Montra</span><span class="track"><span class="bar" style="width:100%"></span></span><span class="v">$5.39M</span></div>
+          <div class="row"><span class="n">Ascend</span><span class="track"><span class="bar" style="width:11.4%"></span></span><span class="v">$615k</span></div>
+          <div class="row"><span class="n">Volta</span><span class="track"><span class="bar" style="width:1%"></span></span><span class="v">$53k</span></div>
+          <div class="row"><span class="n">clanker</span><span class="track"><span class="bar" style="width:.6%"></span></span><span class="v">$33k</span></div>
+          <div class="row"><span class="n">ElysPump V2</span><span class="track"><span class="bar" style="width:.2%"></span></span><span class="v">$12k</span></div>
+          <div class="row"><span class="n">Boxa</span><span class="track"><span class="bar" style="width:.2%"></span></span><span class="v">$9k</span></div>
+          <div class="row"><span class="n">Kleos</span><span class="track"><span class="bar" style="width:.1%"></span></span><span class="v">$7k</span></div>
+          <div class="row us"><span class="n">Oxley</span><span class="track"></span><span class="v">not listed</span></div>
+          <div class="axis">DefiLlama · 30-day fees · Dec 18</div>
+        </div>
+      </div>
+      <div data-rv>
+        <p class="label"><i></i>What a deployer sees today</p>
+        <ul class="seen">
+          <li><b>No reason to pick Oxley.</b> "For Creators" on oxley.fun drops a team straight into the launch form. Nothing says why an auction beats a bonding curve.</li>
+          <li><b>A feed written for traders.</b> This week: trade on Telegram with Dawn, zaps from any chain, and two "something's coming" teasers. One post, the EPay result, speaks to a team.</li>
+          <li><b>The best proof, posted once.</b> EPay beat its target in 15 minutes, and 99% of what it raised went into the pool. That's the whole deployer pitch, and it isn't pinned.</li>
+          <li><b>Invisible where teams compare.</b> Oxley isn't on DefiLlama, so a founder sizing up Elysium pads sees Montra and Ascend and never sees you.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wk" data-rv>
+    <p class="label"><i></i>Do this week</p>
+    <ol>
+      <li>Pin a deployer thread: how an Oxley launch works in four steps, with the EPay numbers.</li>
+      <li>Make the Uniswap v4 move the deployer story: every launch trades in a v4 pool once trading opens.</li>
+      <li>Point "For Creators" at a real page, add "launching on Elysium? DM us" to the bio, and apply to DefiLlama.</li>
+    </ol>
+  </div>
+  <p class="disc"><b>Public data only.</b> Built from Oxley's app data and docs, @oxleydotfun posts Dec 10–18, DefiLlama, and Ascend's and Montra's fee docs, as of Dec 18, 2026. We haven't seen your internal numbers, so week one of a pilot checks every point against yours.</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="pad">
+    <div class="p2head">
+      <div class="brand"><img src="../img/logo.png" alt="" style="width:18px;height:18px;border-radius:5px">afterdrop</div>
+      <div class="meta">Oxley growth audit · page 2</div>
+    </div>
+
+    <div class="moves">
+      <div class="move" data-rv>
+        <div class="k">01</div>
+        <div>
+          <h3>Give deployers a page, not a form</h3>
+          <div class="mrow">
+            <p><b>The gap.</b> A team choosing where to launch compares pads in about a minute. Oxley sends them to a form with a floor price and a bond, so the five things that make an auction better for them go unsaid.</p>
+            <p><b>The fix.</b> One "Launch on Oxley" page: buyers set the price, no wallet takes more than about 10%, the raise goes into the pool, the launch date can be booked days ahead, and there's a path to a HyperCore listing. Put the EPay result on it and a "talk to us" button.</p>
+          </div>
+          <p class="measure"><i>We'd measure</i>Launch-form starts and "talk to us" clicks from that page each week.</p>
+        </div>
+      </div>
+
+      <div class="move" data-rv>
+        <div class="k">02</div>
+        <div>
+          <h3>Hand-pick the next ten launches</h3>
+          <div class="mrow">
+            <p><b>The gap.</b> An auction needs a crowd in the first hour. A team with no audience gets a quiet auction, and right now every quiet auction is the front page of Oxley. The first ten launches will be how deployers judge the pad.</p>
+            <p><b>The fix.</b> A list of 25 Elysium teams with a real community and no token yet. Reach the founders directly with a launch-partner slot: a scheduled date, a shared countdown and a Space, and a public case study after. Aim for two launches a week.</p>
+          </div>
+          <p class="measure"><i>We'd measure</i>Teams in talks, launches booked, and raise against target for each auction.</p>
+        </div>
+      </div>
+
+      <div class="move" data-rv>
+        <div class="k">03</div>
+        <div>
+          <h3>Sell the week after the auction</h3>
+          <div class="mrow">
+            <p><b>The gap.</b> Deployers care about what their token does after launch day. EPay traded $2.66k in the 24 hours before last and $561 in the latest 24, and it sits about 9% under its auction price four days in. Nothing yet keeps buyers coming back.</p>
+            <p><b>The fix.</b> A launch-week playbook for every team: a post each time the Golden Pot pays out, the Dawn link pinned for Telegram traders, and day-3 and day-7 recaps. Then a public scoreboard of every launch with raise, time to target and day-7 volume.</p>
+          </div>
+          <p class="measure"><i>We'd measure</i>Day-7 volume and holders for each launch, against EPay as the baseline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="swing" data-rv>
+      <div class="shead"><p class="label"><i></i>The big swing</p><span class="label" style="color:var(--mute2)">Bigger bet · product change</span></div>
+      <h3>Pay creators like the other pads do, then give them what no curve can: a raise.</h3>
+      <div class="sg">
+        <div>
+          <p><b>The gap.</b> At the same 2% fee, Oxley pays the creator 0.5%. Ascend and Montra pay 1.3–1.6%. A team comparing pads sees Oxley paying about a third as much, and Ascend says it paid creators $795K in its first month.</p>
+          <p><b>The move.</b> Let creators pick a higher fee with everything above 2% going to them, like Ascend and Montra already do, and that costs Oxley nothing. Then add the one thing a bonding curve can't offer: a team can keep up to 20% of its auction raise, locked for 60 days. Launching on Oxley becomes a fundraise at a price the market set.</p>
+          <p><b>Cost and risk.</b> A thinner starting pool, and teams that raise and leave. The lock and the hand-picked launch partners from move 02 limit both.</p>
+        </div>
+        <table class="ctab num">
+          <caption>Creator share of every trade, at a 2% fee</caption>
+          <tr class="ox"><td>Oxley</td><td>0.5%</td></tr>
+          <tr><td>Ascend</td><td>1.35–1.5%</td></tr>
+          <tr><td>Montra</td><td>1.3–1.6%</td></tr>
+          <tr><td colspan="2" class="src">From each pad's fee docs, Dec 18. Ranges depend on market cap or pool stage.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="pilot" data-rv>
+        <div><div class="phead"><p class="label">30-day pilot</p><span class="price num">$4,000</span></div>
+        <h3>We run this plan with you for a month.</h3>
+        <p class="cta">Stay on monthly within two weeks and the $4,000 comes off month one. <b>Next step:</b> a 15-minute call.</p></div>
+        <ul>
+          <li>The "Launch on Oxley" page and deployer thread</li>
+          <li>25 Elysium teams pitched by us, aiming for 6–8 launches</li>
+          <li>The launch-week playbook run for every launch</li>
+          <li>A weekly report: launches, raise vs target, day-7 volume</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Sources, as of Dec 18, 2026:</b> app.oxley.fun market data (EPay auction and trading); oxley.fun/docs (launch, auctions, creators, Golden Pot); @oxleydotfun posts Dec 10–18; DefiLlama Elysium chain TVL and launchpad fees; Ascend and Montra fee docs and Ascend's Dec 9 post.</span>
+    <span style="white-space:nowrap;text-align:right">afterdrop · <b>t.me/Oxzif</b> · afterdrophq.github.io</span>
+  </div>
+</section>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap || /[?&]print/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  gsap.utils.toArray('[data-rv]').forEach(function(el,i){
+    gsap.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:.8,ease:'power3.out',delay:.08*i});
+  });
+  gsap.utils.toArray('.bar').forEach(function(b){ gsap.from(b,{scaleX:0,transformOrigin:'left',duration:1.1,ease:'power3.out',delay:.5}); });
+  document.querySelectorAll('[data-n]').forEach(function(el){
+    var n=+el.dataset.n, d=(el.dataset.n.split('.')[1]||'').length, o={v:0};
+    gsap.to(o,{v:n,duration:1.4,ease:'power2.out',delay:.4,onUpdate:function(){
+      var s=o.v.toFixed(d); if(el.dataset.sep) s=Math.round(o.v).toLocaleString('en-US');
+      el.textContent=(el.dataset.pre||'')+s+(el.dataset.suf||'');
+    }});
+  });
+})();
+</script>
+</body>
+</html>
