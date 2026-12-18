@@ -12,6 +12,9 @@
 <meta name="twitter:image" content="https://zifbusinesszz-coder.github.io/afterdrop/img/og-afterdrop-v3.jpg">
 <link rel="canonical" href="https://zifbusinesszz-coder.github.io/afterdrop/">
 <link rel="icon" href="img/favicon.png">
+<!-- 12-18 Google Analytics: its own property "afterdrop" (separate from Wood's Waste), stream "afterdrop site" -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1KM3DJMEM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P1KM3DJMEM');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -358,10 +361,21 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 afterdrop · growth and marketing for crypto teams</span><span>Work shown is built from public data only.</span></div>
+  <div class="wrap"><span>© 2026 afterdrop · growth and marketing for crypto teams</span><span>Work shown is built from public data only. We use Google Analytics to count visits.</span></div>
 </footer>
 <!-- 12-18: motion. GSAP + ScrollTrigger (greensock, standard no-charge license) and Paper Shaders grain-gradient (Apache-2.0).
      Everything is progressive: without JS, or with reduced motion on, the page is the same static layout. -->
+<script>
+// count reach-outs: any click on an X DM or Telegram link fires GA4 "contact" (and "generate_lead" for the audit/pilot buttons)
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.gtag) return;
+  var h = a.href, method = /x\.com\/messages/.test(h) ? 'x_dm' : /t\.me\//.test(h) ? 'telegram' : '';
+  if (!method) return;
+  var where = a.closest('nav') ? 'nav' : a.closest('.hero') ? 'hero' : a.closest('.person') ? 'team' : a.closest('.final') ? 'final' : 'other';
+  gtag('event', 'contact', { method: method, link_location: where, link_text: (a.textContent || '').trim().slice(0, 40) });
+  if (/audit|pilot|DM us|DM @/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
+});
+</script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script>
