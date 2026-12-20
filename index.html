@@ -66,6 +66,10 @@
   .pill .arr{color:var(--mute2);transition:transform .2s,color .2s}
   .pill:hover{border-color:var(--ink);color:var(--ink)}.pill:hover .arr{transform:translateX(3px);color:var(--ink)}
   .hero .note{margin-top:18px;font-size:14.5px;color:var(--mute)}
+  .spots{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:500}
+  .spots i{width:7px;height:7px;border-radius:50%;background:var(--org);box-shadow:0 0 0 3px rgba(255,90,31,.18)}
+  .final .fspots{margin-top:16px;font-size:14px;color:#a9a399}.final .fspots .spots{color:#f5f2ec}
+  .pkc .fprice{font-size:13px;color:var(--org-deep);margin-top:-10px;font-weight:500}
   .hero .note a{color:var(--ink);border-bottom:1px solid var(--line2)}.hero .note a:hover{border-color:var(--ink)}
   .hero h1{font-family:var(--serif);font-size:clamp(54px,7.4vw,100px);font-weight:400;letter-spacing:-.025em;line-height:.95;margin:0 0 26px}
   .hero h1 em{font-style:italic;color:var(--org-deep)}
@@ -251,10 +255,10 @@
                 <h1>Growth for<br><em>crypto teams.</em></h1>
         <p class="lede">Most crypto marketing buys attention that's gone by Friday. We run the marketing that brings users in, then track who's still there in month two.</p>
         <div class="ctas">
-          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
+          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#work">See our work</a>
         </div>
-        <p class="note">Start with a 30-Day Retention Sprint, $4k. <a href="#pricing">See pricing</a></p>
+        <p class="note"><span class="spots"><i></i>3 spots for January</span> · sprints from $4k. <a href="#pricing">See pricing</a></p>
       </div>
       <div class="stack" aria-hidden="true">
         <div class="sc s1"><img src="img/infinifi.jpg" alt=""></div>
@@ -337,13 +341,13 @@
       <div class="pk">
         <article class="pkc start"><span class="flag">Start here</span>
           <div><h3>30-Day Retention Sprint</h3><p class="when">Your first month · one goal</p></div>
-          <div class="amt">$4k<small>one time</small></div>
+          <div class="amt">$4k<small>founding price</small></div><p class="fprice">For the next 2 teams, then $7.5k</p>
           <ul><li>One goal agreed on day one, like active wallets after 14 days</li><li>First posts live in 3 days: 5 posts and 1 thread a week</li><li>KOL test live by day 14, tracked to the wallet</li><li>Community setup so new users don't bounce: onboarding, FAQ, mod rules</li><li>Every new user tracked, with 14-day retention reported</li><li>Results report and a 90-day plan, yours either way</li></ul>
           <div class="bonus"><b>Yours to keep</b>Retention dashboard · KOL vetting list · launch checklist</div>
           <div class="promise"><b>Sprint promise</b>Miss the goal and we keep working free until we hit it, up to 30 more days.</div>
           <p class="foot">+ $1–2k KOL test budget, paid at cost. Continue within 2 weeks and the $4k comes off your first month.</p>
-          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Start a sprint <span class="arr">→</span></a>
-          <p class="slots">Next sprint slots start Jan 4 · 3 teams at a time</p>
+          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
+          <p class="slots"><span class="spots"><i></i>3 spots for January</span> · sprints start Jan 4</p>
         </article>
         <article class="pkc">
           <div><h3>Growth</h3><p class="when">Monthly · for live products</p></div>
@@ -376,7 +380,7 @@
           <thead>
             <tr>
               <th scope="col" style="text-align:left;font-weight:400;color:var(--mute);font-size:13px">Service</th>
-              <th scope="col" class="hl">Sprint<small>$4k · 30 days</small></th>
+              <th scope="col" class="hl">Sprint<small>$4k founding · 30 days</small></th>
               <th scope="col">Growth<small>from $12k / mo</small></th>
               <th scope="col">Full Team<small>from $25k / mo</small></th>
             </tr>
@@ -516,9 +520,10 @@
           <h2>Send us your project.</h2>
           <p>We'll pull your public numbers and come back with where you're growing, where users leave, and what we'd fix first. Free, within 48 hours, and no call needed.</p>
           <div class="ctas">
-            <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Message us on Telegram <span class="arr">→</span></a>
+            <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
             <a class="btn btn-ghost" href="#pricing">See pricing</a>
           </div>
+          <p class="fspots"><span class="spots"><i></i>3 spots for January</span> · we reply on Telegram within a day</p>
         </div>
       </div>
     </div>
@@ -538,7 +543,7 @@ document.addEventListener('click', function(e){
   if (!method) return;
   var where = a.closest('nav') ? 'nav' : a.closest('.hero') ? 'hero' : a.closest('.person') ? 'team' : a.closest('.final') ? 'final' : 'other';
   gtag('event', 'contact', { method: method, link_location: where, link_text: (a.textContent || '').trim().slice(0, 40) });
-  if (/audit|pilot|sprint|DM us|DM @|Message us|Talk to us/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
+  if (/audit|pilot|sprint|apply|DM us|DM @|Message us|Talk to us/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
 });
 </script>
 <script src="vendor/gsap.min.js"></script>
