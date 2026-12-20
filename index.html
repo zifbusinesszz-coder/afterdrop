@@ -221,7 +221,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><svg width="30" height="22" viewBox="0 0 38 28" aria-hidden="true"><path d="M3 25 L14 4 L21 17 L30 17" fill="none" stroke="#16140f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="17" r="3.4" fill="#ff5a1f"/></svg>afterdrop</a>
     <div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#how">Process</a><a href="#pricing">Pricing</a><a href="#work">Work</a></div>
-    <a class="btn btn-dark" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">Get a free audit</a>
+    <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit</a>
   </div>
 </nav>
 
@@ -232,7 +232,7 @@
                 <h1>Growth for<br><em>crypto teams.</em></h1>
         <p class="lede">Most crypto marketing buys attention that's gone by Friday. We run the marketing that brings users in, then track who's still there in month two.</p>
         <div class="ctas">
-          <a class="btn btn-dark" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
+          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#work">See our work</a>
         </div>
         <p class="note">Start with a 30-day pilot from $4k. <a href="#pricing">See pricing</a></p>
@@ -320,7 +320,7 @@
           <div><h3>Pilot</h3><p class="when">30 days · any stage</p></div>
           <div class="amt">$4k<small>one time</small></div>
           <ul><li>We run your X for a month</li><li>Discord and Telegram managed</li><li>One KOL test campaign</li><li>Real users gained vs. the goal we set</li></ul>
-          <p class="foot">+ $1–2k KOL test budget, paid at cost with no fee. Continue within 2 weeks and the $4k comes off your first month.</p><a class="btn btn-dark" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">Start a pilot <span class="arr">→</span></a>
+          <p class="foot">+ $1–2k KOL test budget, paid at cost with no fee. Continue within 2 weeks and the $4k comes off your first month.</p><a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Start a pilot <span class="arr">→</span></a>
         </article>
         <article class="pkc ">
           <div><h3>Growth</h3><p class="when">Monthly · any stage</p></div>
@@ -506,8 +506,8 @@
           <h2>Send us your project.</h2>
           <p>We'll pull your public numbers and come back with where you're growing, where users leave, and what we'd fix first. Free, and no call needed.</p>
           <div class="ctas">
-            <a class="btn btn-dark" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM @afterdrophq <span class="arr">→</span></a>
-            <a class="btn btn-ghost" href="https://t.me/Oxzif" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Message us on Telegram <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="#pricing">See pricing</a>
           </div>
         </div>
       </div>
@@ -528,7 +528,7 @@ document.addEventListener('click', function(e){
   if (!method) return;
   var where = a.closest('nav') ? 'nav' : a.closest('.hero') ? 'hero' : a.closest('.person') ? 'team' : a.closest('.final') ? 'final' : 'other';
   gtag('event', 'contact', { method: method, link_location: where, link_text: (a.textContent || '').trim().slice(0, 40) });
-  if (/audit|pilot|DM us|DM @|Start a pilot/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
+  if (/audit|pilot|DM us|DM @|Start a pilot|Message us/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
 });
 </script>
 <script src="vendor/gsap.min.js"></script>
