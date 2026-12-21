@@ -193,6 +193,15 @@
   @media (max-width:560px){.terms{grid-template-columns:1fr}}
 
   /* work */
+  .full{border:1px solid var(--line2);border-radius:18px;background:var(--card);margin:28px 0;padding:0 24px}
+  .full summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;cursor:pointer;list-style:none;padding:20px 0;font-weight:500;font-size:17px}
+  .full summary::-webkit-details-marker{display:none}
+  .full summary small{font-weight:400;font-size:14px;color:var(--mute)}
+  .full summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--org)}
+  .full[open] summary::after{content:"–"}
+  .full[open]{padding-bottom:24px}
+  .full .mx-head{margin-top:4px}
+  .full summary:focus-visible{outline:2px solid var(--org);outline-offset:4px;border-radius:8px}
   .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 34px}
   .tabs a{font-size:14px;font-weight:500;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:8px 15px;background:var(--card)}
   .tabs a:hover{border-color:var(--ink);color:var(--ink)}
@@ -256,10 +265,10 @@
                 <h1>Growth for<br><em>crypto teams.</em></h1>
         <p class="lede">Most crypto marketing buys attention that's gone by Friday. We run the marketing that brings users in, then track who's still there in month two.</p>
         <div class="ctas">
-          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
+          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#work">See our work</a>
         </div>
-        <p class="note"><span class="spots"><i></i>3 spots for January</span> across all plans, from $4k. <a href="#pricing">See pricing</a></p>
+        <p class="note"><span class="spots"><i></i>3 spots for January</span> across all plans, from $4k. <a href="#pricing">See pricing</a> or <a href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM us on X</a></p>
       </div>
       <div class="stack" aria-hidden="true">
         <div class="sc s1"><img src="img/infinifi.jpg" alt=""></div>
@@ -348,7 +357,7 @@
           <div class="bonus"><b>Yours to keep</b>Retention dashboard · KOL vetting list · launch checklist</div>
           <div class="promise"><b>Sprint promise</b>Miss the goal and we keep working free until we hit it, up to 30 more days.</div>
           <p class="foot">+ $1–2k KOL test budget, paid at cost. Continue within 2 weeks and the $4k comes off your first month.</p>
-          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
+          <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Start with a free audit <span class="arr">→</span></a>
           <p class="slots">Sprints start Jan 4</p>
         </article>
         <article class="pkc">
@@ -369,8 +378,9 @@
         <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Talk to us <span class="arr">→</span></a>
       </div>
 
+      <details class="full">
+        <summary><span>See full details</span><small>Everything in each plan, side by side</small></summary>
       <div class="mx-head">
-        <h3>What's in each plan</h3>
         <div class="legend" aria-label="Legend">
           <span><svg width="20" height="20" viewBox="0 0 18 18" role="img" aria-label="Included"><circle cx="9" cy="9" r="9" fill="#ff5a1f"/><path d="M5 9.4 L7.8 12 L13 6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Included</span>
           <span><span class="add" style="display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:2px 9px">Add-on</span>Billed separately</span>
@@ -413,6 +423,7 @@
           </tbody>
         </table>
       </div>
+      </details>
 
       <div class="terms">
         <div><b>Paid monthly, upfront</b><p>At least 75% in USDC. Up to 25% in your token, vested on your team's schedule.</p></div>
@@ -452,11 +463,15 @@
             <span class="who"><a href="audits/rooms-fun.html">Read it</a> · <a href="audits/rooms-fun.pdf">PDF</a> · <a href="https://x.com/userooms" target="_blank" rel="noopener">@userooms</a></span></div></article>
       </div>
 
-      <div class="sub" id="teardowns"><h3>Growth teardowns</h3><p>Three numbers that matter for one project, and the move we'd start with for each.</p></div>
-      <div class="grid">
+      <div class="sub" id="teardowns"><h3>Teardowns and mini audits</h3><p>One project at a time: what the numbers say, and what we'd fix or copy first.</p></div>
+      <div class="grid two">
+        <article class="card"><a class="shot" href="img/collectorcrypt-audit.jpg" target="_blank"><img loading="lazy" src="img/collectorcrypt-audit-sm.jpg" alt="Collector Crypt free mini audit"></a>
+          <div class="body"><span class="meta">Free mini audit · Dec 21</span><h4>Collector Crypt</h4>
+            <p class="find"><b class="num">3 fixes</b> to keep people coming back after 5.8M packs opened this year.</p>
+            <span class="who"><a href="https://x.com/Collector_Crypt" target="_blank" rel="noopener">@Collector_Crypt</a></span></div></article>
         <article class="card"><a class="shot" href="img/hl-teardown.jpg" target="_blank"><img loading="lazy" src="img/hl-teardown-sm.jpg" alt="Hyperliquid growth teardown"></a>
           <div class="body"><span class="meta">Teardown 04 · Dec 18</span><h4>Hyperliquid</h4>
-            <p class="find">One post on X in seven weeks, and November fees still hit <b class="num">$110M</b>, the best month in a year. What other teams can copy.</p>
+            <p class="find">Went 5 weeks without posting on X, and November fees still hit <b class="num">$110M</b>, the best month in a year. What other teams can copy.</p>
             <span class="who"><a href="https://x.com/HyperliquidX" target="_blank" rel="noopener">@HyperliquidX</a></span></div></article>
         <article class="card"><a class="shot" href="img/liquidv.jpg" target="_blank"><img loading="lazy" src="img/liquidv-sm.jpg" alt="LiquidV growth teardown"></a>
           <div class="body"><span class="meta">Teardown 03 · Dec 3</span><h4>LiquidV</h4>
@@ -486,10 +501,6 @@
 
       <div class="sub" id="spotlights"><h3>Data spotlights</h3><p>When a project does something right, we show the numbers.</p></div>
       <div class="grid two">
-        <article class="card"><a class="shot" href="img/collectorcrypt-audit.jpg" target="_blank"><img loading="lazy" src="img/collectorcrypt-audit-sm.jpg" alt="Collector Crypt free mini audit"></a>
-          <div class="body"><span class="meta">Free mini audit · Dec 21</span><h4>Collector Crypt</h4>
-            <p class="find"><b class="num">3 fixes</b> to keep people coming back after 5.8M packs opened this year.</p>
-            <span class="who"><a href="https://x.com/Collector_Crypt" target="_blank" rel="noopener">@Collector_Crypt</a></span></div></article>
         <article class="card"><a class="shot" href="img/polymarket-spotlight.jpg" target="_blank"><img loading="lazy" src="img/polymarket-spotlight-sm.jpg" alt="Polymarket US fees data spotlight"></a>
           <div class="body"><span class="meta">Spotlight · Dec 21</span><h4>Polymarket US</h4>
             <p class="find"><b class="num">$108M</b> in fees in November, up from $1.1M in January. Its 3 biggest days were all football Sundays.</p>
@@ -530,10 +541,10 @@
           <h2>Send us your project.</h2>
           <p>We'll pull your public numbers and come back with where you're growing, where users leave, and what we'd fix first. Free, within 48 hours, and no call needed.</p>
           <div class="ctas">
-            <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Apply for January <span class="arr">→</span></a>
-            <a class="btn btn-ghost" href="#pricing">See pricing</a>
+            <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM us on X</a>
           </div>
-          <p class="fspots"><span class="spots"><i></i>3 spots for January</span> · we reply on Telegram within a day</p>
+          <p class="fspots"><span class="spots"><i></i>3 spots for January</span> · we reply within a day</p>
         </div>
       </div>
     </div>
@@ -563,6 +574,7 @@ document.addEventListener('click', function(e){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.gsap) return;
   document.documentElement.classList.add('js-anim');
+  var fd = document.querySelector('details.full'); if (fd) fd.addEventListener('toggle', function(){ if (window.ScrollTrigger) ScrollTrigger.refresh(); });
   gsap.registerPlugin(ScrollTrigger);
 
   // native scrolling (no scroll-jacking: it felt laggy); in-page links use CSS smooth scroll with an offset for the nav
